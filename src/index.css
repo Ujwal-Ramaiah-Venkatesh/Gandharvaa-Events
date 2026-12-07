@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    overflow-x: hidden;
+    background-color: #F7F9FC;
+    color: #111622;
+  }
+
+  section[id] {
+    scroll-margin-top: 4rem;
+  }
+
+  @media (min-width: 768px) {
+    section[id] {
+      scroll-margin-top: 5rem;
+    }
+  }
+}
+
+/* Progressive viewport fit for hero */
+.hero-viewport {
+  min-height: calc(100vh - 64px - 68px);
+  min-height: calc(100svh - 64px - 68px);
+  min-height: calc(100dvh - 64px - 68px);
+}
+
+@media (min-width: 768px) {
+  .hero-viewport {
+    min-height: calc(100vh - 76px);
+    min-height: calc(100svh - 76px);
+    min-height: calc(100dvh - 76px);
+  }
+}
+
+/* Custom subtle architectural scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EDF1F8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4895A;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #182B49;
+}
