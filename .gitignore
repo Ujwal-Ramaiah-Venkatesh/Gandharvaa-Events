@@ -11,6 +11,7 @@ Photo and vedio/
 Logo 3.png
 
 # Environment & logs
+.vercel
 .env
 .env.*
 *.log
