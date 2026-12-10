@@ -473,7 +473,7 @@ export const SERVICES_LIST: ServiceDetail[] = [
     description:
       'Complete weather-proof pandals, German-hanger & traditional tent house structures, stage platforms, carpets, lighting, and guest seating for any occasion.',
     highlights: ['Waterproof Canopies', 'Stage & Pandal Flooring', 'VIP Seating & Covers'],
-    image: '/images/flower-14.webp',
+    image: '/images/service-tent-house.webp',
   },
   {
     id: 'srv-flower',
@@ -482,7 +482,7 @@ export const SERVICES_LIST: ServiceDetail[] = [
     description:
       'Carved rose arches, lotus-petal reception backdrops, antique gold chandelier mandapas, and traditional marigold canopies.',
     highlights: ['Rose & Jasmine Arches', 'Lotus Reception Stages', 'Outdoor Mandapas'],
-    image: '/images/flower-20.webp',
+    image: '/images/flower-18.webp',
   },
   {
     id: 'srv-entry',
@@ -491,7 +491,7 @@ export const SERVICES_LIST: ServiceDetail[] = [
     description:
       'Show-stopping smokeless cold-spark pyro fountains, rolling dry-ice cloud carpets, and fairy-lit reflective mirror aisles.',
     highlights: ['Smokeless Cold Sparks', 'Low-Fog Cloud Floor', 'Reflective Mirror Aisle'],
-    image: '/images/entry-05.webp',
+    image: '/images/service-special-entry.webp',
   },
   {
     id: 'srv-catering',
@@ -500,7 +500,7 @@ export const SERVICES_LIST: ServiceDetail[] = [
     description:
       'Authentic Karnataka banana-leaf feasts served with warmth alongside mirror-finish brass buffet counters and live food stations.',
     highlights: ['Banana-Leaf Sadya', 'Brass Chafing Buffets', 'Uniformed Dining Crew'],
-    image: '/images/catering-01.webp',
+    image: '/images/catering-09.webp',
   },
   {
     id: 'srv-dj',
@@ -518,7 +518,7 @@ export const SERVICES_LIST: ServiceDetail[] = [
     description:
       'Candid wedding storytelling, traditional portrait coverage, pre-wedding shoots, and cinematic 4K highlight films.',
     highlights: ['Candid Photography', '4K Wedding Films', 'Pre-Wedding & Event Shoots'],
-    image: '/images/wedding-20.webp',
+    image: '/images/service-photography.webp',
   },
   {
     id: 'srv-mehandi',
@@ -527,7 +527,7 @@ export const SERVICES_LIST: ServiceDetail[] = [
     description:
       'Experienced bridal and bridesmaid henna artists paired with velvet cushion seating, candlelight, and marigold accents.',
     highlights: ['Bridal Peacock Designs', 'Organic Dark-Stain Henna', 'Styled Mehandi Lounge'],
-    image: '/images/mehandi-11.webp',
+    image: '/images/mehandi-10.webp',
   },
   {
     id: 'srv-makeup',
@@ -536,7 +536,7 @@ export const SERVICES_LIST: ServiceDetail[] = [
     description:
       'Certified HD & airbrush bridal make-up stylists, hair artistry, and traditional South Indian saree & jewel draping.',
     highlights: ['HD & Airbrush Make-up', 'Hair & Floral Styling', 'Traditional Saree Draping'],
-    image: '/images/wedding-25.webp',
+    image: '/images/service-makeup.webp',
   },
   {
     id: 'srv-melody',
@@ -545,7 +545,7 @@ export const SERVICES_LIST: ServiceDetail[] = [
     description:
       "Soulful Kannada, Hindi & classical live orchestra performances, vocalists, and cultural stage programs for receptions, anniversaries, and public events.",
     highlights: ['Live Vocalists & Orchestra', 'Kannada & Bollywood Hits', 'Concert Stage Audio'],
-    image: '/images/dj-09.webp',
+    image: '/images/dj-04.webp',
   },
 ];
 

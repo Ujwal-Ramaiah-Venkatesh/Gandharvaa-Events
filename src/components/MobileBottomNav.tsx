@@ -1,4 +1,4 @@
-import { Home, Sparkles, Images, FileText, PhoneCall } from 'lucide-react';
+import { Home, ConciergeBell, Images, FileText, PhoneCall } from 'lucide-react';
 import { NavSectionId } from './Navbar';
 
 interface MobileBottomNavProps {
@@ -13,7 +13,7 @@ const MOBILE_TABS: {
   icon: typeof Home;
 }[] = [
   { id: 'home', label: 'Home', href: '#home', icon: Home },
-  { id: 'services', label: 'Services', href: '#services', icon: Sparkles },
+  { id: 'services', label: 'Services', href: '#services', icon: ConciergeBell },
   { id: 'gallery', label: 'Gallery', href: '#gallery', icon: Images },
   { id: 'brochures', label: 'Brochures', href: '#brochures', icon: FileText },
   { id: 'contact', label: 'Contact', href: '#contact', icon: PhoneCall },
