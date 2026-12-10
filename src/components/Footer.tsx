@@ -14,21 +14,21 @@ export function Footer({ onNavigateHome }: FooterProps) {
           <div className="md:col-span-5">
             <div className="flex items-center gap-4">
               <img
-                src="/brand/logo-gold.png"
+                src="/images/logo-emblem.png"
                 alt={BRAND.name}
-                className="h-20 w-20 shrink-0 object-contain"
+                className="h-16 w-16 shrink-0 rounded-full object-cover shadow-md"
               />
               <div>
                 <h3 className="font-serif text-xl font-semibold text-white">{BRAND.name}</h3>
                 <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent-light">
-                  {BRAND.city} • Karnataka
+                  {BRAND.tagline} • {BRAND.city}
                 </p>
               </div>
             </div>
             <p className="mt-4 max-w-sm text-xs leading-relaxed text-white/75">
-              Bespoke wedding planning, carved temple mandapas, floral reception stages, woven
-              chappara pandals, catering coordination, and corporate gatherings in{' '}
-              {BRAND.region}.
+              Led by {BRAND.founder} — Tent House, Flower Decoration, Special Entry &amp; Effects,
+              Catering, Light Music/DJ, Photography &amp; Videography, Mehandi, Make-up &amp;
+              Melody&apos;s Program.
             </p>
           </div>
 

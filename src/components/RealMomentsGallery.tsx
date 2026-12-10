@@ -1,17 +1,21 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Expand, X, ChevronLeft, ChevronRight, MapPin, ArrowRight } from 'lucide-react';
-import { GALLERY_ITEMS, GalleryItem } from '../data/siteData';
+import { Expand, X, ChevronLeft, ChevronRight, MapPin, ArrowRight, Images } from 'lucide-react';
+import { GALLERY_ITEMS, GalleryCategory } from '../data/siteData';
 
-type FilterCategory = 'All' | GalleryItem['category'];
+type FilterCategory = 'All' | GalleryCategory;
 
 const FILTERS: FilterCategory[] = [
   'All',
-  'Mandapas',
-  'Reception Stages',
-  'Rituals & Entries',
-  'Home & Chappara',
+  'Wedding',
+  'Flower Decoration',
+  'Catering',
+  'Mehandi',
+  'Light Music & DJ',
+  'Special Entry & Effects',
 ];
+
+const INITIAL_BATCH = 16;
 
 interface RealMomentsGalleryProps {
   onBookSetup: (setupTitle: string) => void;
@@ -19,29 +23,38 @@ interface RealMomentsGalleryProps {
 
 export function RealMomentsGallery({ onBookSetup }: RealMomentsGalleryProps) {
   const [filter, setFilter] = useState<FilterCategory>('All');
+  const [visibleLimit, setVisibleLimit] = useState<number>(INITIAL_BATCH);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  const visibleItems =
+  const filteredItems =
     filter === 'All' ? GALLERY_ITEMS : GALLERY_ITEMS.filter((item) => item.category === filter);
+
+  const visibleItems =
+    filter === 'All' ? filteredItems.slice(0, visibleLimit) : filteredItems;
+
+  const getCount = (cat: FilterCategory) =>
+    cat === 'All'
+      ? GALLERY_ITEMS.length
+      : GALLERY_ITEMS.filter((item) => item.category === cat).length;
 
   useEffect(() => {
     if (lightboxIndex === null) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setLightboxIndex(null);
       if (e.key === 'ArrowRight') {
-        setLightboxIndex((i) => (i === null ? null : (i + 1) % visibleItems.length));
+        setLightboxIndex((i) => (i === null ? null : (i + 1) % filteredItems.length));
       }
       if (e.key === 'ArrowLeft') {
         setLightboxIndex((i) =>
-          i === null ? null : (i - 1 + visibleItems.length) % visibleItems.length
+          i === null ? null : (i - 1 + filteredItems.length) % filteredItems.length
         );
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightboxIndex, visibleItems.length]);
+  }, [lightboxIndex, filteredItems.length]);
 
-  const currentLightbox = lightboxIndex !== null ? visibleItems[lightboxIndex] : null;
+  const currentLightbox = lightboxIndex !== null ? filteredItems[lightboxIndex] : null;
 
   return (
     <section id="gallery" className="bg-canvas py-14 sm:py-16">
@@ -49,14 +62,14 @@ export function RealMomentsGallery({ onBookSetup }: RealMomentsGalleryProps) {
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div>
             <span className="inline-block rounded-md bg-brand-tint px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-brand">
-              Real Moments Gallery
+              Real Moments Gallery ({GALLERY_ITEMS.length} Photos)
             </span>
             <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-brand-deep sm:text-4xl">
               Crafted Across Davangere & Beyond
             </h2>
           </div>
 
-          {/* Filter Tags */}
+          {/* Category Filter Tags with Counts */}
           <div className="flex flex-wrap gap-2">
             {FILTERS.map((cat) => {
               const active = filter === cat;
@@ -66,6 +79,7 @@ export function RealMomentsGallery({ onBookSetup }: RealMomentsGalleryProps) {
                   type="button"
                   onClick={() => {
                     setFilter(cat);
+                    setVisibleLimit(INITIAL_BATCH);
                     setLightboxIndex(null);
                   }}
                   className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-all ${
@@ -74,22 +88,22 @@ export function RealMomentsGallery({ onBookSetup }: RealMomentsGalleryProps) {
                       : 'border-brand/15 bg-white text-ink/80 hover:border-accent hover:bg-brand-tint hover:text-brand'
                   }`}
                 >
-                  {cat}
+                  {cat} ({getCount(cat)})
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Uniform Responsive Grid (avoids CSS multi-column + transform overlap) */}
+        {/* Uniform Responsive Grid */}
         <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
           {visibleItems.map((item, idx) => (
             <motion.figure
               key={item.id}
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.25) }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.3, delay: Math.min((idx % 8) * 0.03, 0.2) }}
               onClick={() => setLightboxIndex(idx)}
               className="group relative aspect-[4/5] cursor-pointer overflow-hidden rounded-xl border border-brand/10 bg-brand-deep shadow-sm transition-all hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-editorial"
             >
@@ -116,6 +130,32 @@ export function RealMomentsGallery({ onBookSetup }: RealMomentsGalleryProps) {
             </motion.figure>
           ))}
         </div>
+
+        {/* Load More / Show All 100 Photos Controls */}
+        {filter === 'All' && visibleLimit < filteredItems.length && (
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() =>
+                setVisibleLimit((prev) => Math.min(filteredItems.length, prev + 24))
+              }
+              className="inline-flex items-center gap-2 rounded-lg border border-accent/50 bg-brand px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-colors hover:bg-brand-dark"
+            >
+              <Images className="h-4 w-4 text-accent-light" />
+              <span>
+                Load More ({filteredItems.length - visibleLimit} Remaining)
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setVisibleLimit(filteredItems.length)}
+              className="inline-flex items-center gap-2 rounded-lg border border-brand/20 bg-white px-5 py-3 text-xs font-semibold uppercase tracking-wider text-brand transition-colors hover:border-accent hover:bg-brand-tint"
+            >
+              <span>View All {filteredItems.length} Photos</span>
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Full-Screen Interactive Lightbox */}
@@ -134,7 +174,7 @@ export function RealMomentsGallery({ onBookSetup }: RealMomentsGalleryProps) {
           >
             <div>
               <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-accent-light">
-                {currentLightbox.category} • {lightboxIndex + 1} / {visibleItems.length}
+                {currentLightbox.category} • {lightboxIndex + 1} / {filteredItems.length}
               </span>
               <h3 className="font-serif text-lg font-semibold sm:text-xl">
                 {currentLightbox.title}
@@ -152,13 +192,13 @@ export function RealMomentsGallery({ onBookSetup }: RealMomentsGalleryProps) {
 
           {/* Image Stage */}
           <div
-            className="relative mx-auto flex my-3 w-full max-w-5xl flex-1 items-center justify-center overflow-hidden"
+            className="relative mx-auto my-3 flex w-full max-w-5xl flex-1 items-center justify-center overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() =>
-                setLightboxIndex((lightboxIndex - 1 + visibleItems.length) % visibleItems.length)
+                setLightboxIndex((lightboxIndex - 1 + filteredItems.length) % filteredItems.length)
               }
               aria-label="Previous photo"
               className="absolute left-1 z-10 rounded-lg border border-white/20 bg-brand-deep/75 p-2.5 text-white backdrop-blur-sm hover:border-accent hover:bg-brand sm:left-3"
@@ -174,7 +214,7 @@ export function RealMomentsGallery({ onBookSetup }: RealMomentsGalleryProps) {
 
             <button
               type="button"
-              onClick={() => setLightboxIndex((lightboxIndex + 1) % visibleItems.length)}
+              onClick={() => setLightboxIndex((lightboxIndex + 1) % filteredItems.length)}
               aria-label="Next photo"
               className="absolute right-1 z-10 rounded-lg border border-white/20 bg-brand-deep/75 p-2.5 text-white backdrop-blur-sm hover:border-accent hover:bg-brand sm:right-3"
             >

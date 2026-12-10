@@ -2,14 +2,18 @@ import { useState } from 'react';
 import { Check, Sparkles, ArrowRight, Users } from 'lucide-react';
 import { PACKAGES_BY_CATEGORY, PackageCategory } from '../data/siteData';
 
-const CATEGORIES: PackageCategory[] = ['Weddings', 'Receptions', 'Home & Corporate'];
+const CATEGORIES: PackageCategory[] = [
+  'Marriage & Engagement',
+  'Catering & Tent House',
+  'Birthday, Corporate & DJ',
+];
 
 interface PackagesSectionProps {
   onSelectPackage: (packageLabel: string) => void;
 }
 
 export function PackagesSection({ onSelectPackage }: PackagesSectionProps) {
-  const [activeCategory, setActiveCategory] = useState<PackageCategory>('Weddings');
+  const [activeCategory, setActiveCategory] = useState<PackageCategory>('Marriage & Engagement');
   const tiers = PACKAGES_BY_CATEGORY[activeCategory];
 
   return (

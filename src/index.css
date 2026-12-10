@@ -6,8 +6,8 @@
   html,
   body {
     overflow-x: hidden;
-    background-color: #F7F9FC;
-    color: #111622;
+    background-color: #F7FAF9;
+    color: #121E21;
   }
 
   section[id] {
@@ -42,14 +42,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #EDF1F8;
+  background: #EDF3F1;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D4895A;
+  background: #CCA259;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #182B49;
+  background: #15424D;
 }

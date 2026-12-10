@@ -25,7 +25,7 @@ export function ServicesSection({ onEnquireService }: ServicesSectionProps) {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {SERVICES_LIST.map((service, idx) => (
             <motion.article
               key={service.id}

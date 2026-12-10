@@ -5,8 +5,10 @@ node_modules/
 dist/
 dist-ssr/
 
-# Raw uncurated source photos (curated assets live in public/images and public/brand)
+# Raw uncurated source folders (curated WebP/PNG assets live in public/images)
 photos/
+Photo and vedio/
+Logo 3.png
 
 # Environment & logs
 .env

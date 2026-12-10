@@ -1,22 +1,27 @@
+import { ALL_GALLERY_ITEMS, GalleryCategory, GalleryItem } from './allGalleryPhotos';
+
+export type { GalleryCategory, GalleryItem };
+
 export const BRAND = {
   name: 'Gandharvaa Events',
   shortName: 'Gandharvaa',
+  founder: 'Rakesh M',
   city: 'Davangere',
   region: 'Davangere & Central Karnataka',
-  tagline: 'Bespoke Celebrations & Sacred Mandapas',
+  tagline: "Let's Make It Memorable",
   phoneDisplay: '+91 89519 85080',
   phoneHref: 'tel:+918951985080',
   whatsappNumber: '918951985080',
   instagramHandle: '@gandharvaa_events',
   instagramUrl: 'https://www.instagram.com/gandharvaa_events/',
   googleMapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Gandharvaa+Events+Shivkumar+Swamy+Nagar+1st+Stage+Davangere+577005',
-  addressLine1: 'Shivkumar Swamy Nagar 1st Stage,',
-  addressLine2: 'Near Taralabalu Badavane, Davangere, Karnataka 577005',
+    'https://www.google.com/maps/search/?api=1&query=861/12+Shivukumar+Swamy+Badavane+1st+Stage+Near+St+Johns+School+Davangere+577005',
+  addressLine1: '#861/12, Shivukumar Swamy Badavane,',
+  addressLine2: "1st Stage, Near St. John's School, Davangere – 577005",
   hours: 'Mon – Sun: 9:30 AM – 8:30 PM',
   rating: '4.9 ★ Google & Local Rated',
   capacity: '100 – 2,500+ Guests',
-  experience: 'Full-Service Event Production',
+  experience: 'Event & Wedding Planner',
 };
 
 export interface CelebrationCategory {
@@ -30,36 +35,40 @@ export interface CelebrationCategory {
 
 export const CELEBRATION_CARDS: CelebrationCategory[] = [
   {
-    id: 'weddings',
-    tag: 'Royal Muhurtham',
-    title: 'Weddings & Temple Mandapas',
-    subtitle: 'Hand-carved wooden temple mandapas, pearl torans, and traditional South Indian floral artistry.',
-    image: '/images/hero-mobile.jpg',
-    objectPosition: 'center 38%',
+    id: 'marriage-engagement',
+    tag: 'Weddings & Engagements',
+    title: 'Marriage & Engagement Functions',
+    subtitle:
+      'Complete muhurtham mandapas, flower decoration, photography, bridal make-up, and mehandi artistry.',
+    image: '/images/wedding-17.webp',
+    objectPosition: 'center 25%',
   },
   {
-    id: 'receptions',
-    tag: 'Evening Gala',
-    title: 'Floral Reception Stages',
-    subtitle: 'Sculpted lotus & wisteria canopies, chandelier lighting, and custom couple monograms.',
-    image: '/images/stage-wisteria-portrait.jpg',
+    id: 'birthdays-anniversaries',
+    tag: 'Family Milestones',
+    title: 'Birthday Parties & Anniversaries',
+    subtitle:
+      'Custom themed floral backdrops, melody programs, light music & DJ, and special surprise entries.',
+    image: '/images/flower-16.webp',
     objectPosition: 'center center',
   },
   {
-    id: 'home-ceremonies',
-    tag: 'Sacred Home Rituals',
-    title: 'Chappara, Naming & Griha Pravesha',
-    subtitle: 'Hand-woven green coconut-leaf chappara pandals, brass kalasha tops, and marigold festoons.',
-    image: '/images/chappara-day.jpg',
-    objectPosition: 'center 58%',
+    id: 'catering-hospitality',
+    tag: 'Culinary Excellence',
+    title: 'Catering Services & Tent House',
+    subtitle:
+      'Traditional banana-leaf feasts, brass buffet counters, and complete tent house venue infrastructure.',
+    image: '/images/catering-09.webp',
+    objectPosition: 'center 25%',
   },
   {
-    id: 'corporate-social',
-    tag: 'Social & Corporate',
-    title: 'Milestones, Sangeet & Gatherings',
-    subtitle: 'Vibrant draped atriums, choreographed royal entries, hospitality, and full sound-light execution.',
-    image: '/images/mandap-atrium-cinema.jpg',
-    objectPosition: 'center 35%',
+    id: 'corporate-public',
+    tag: 'Corporate & Public Events',
+    title: 'Corporate, Public Events & DJ',
+    subtitle:
+      'Stage fabrication, light music/DJ sound systems, special cold-spark effects, and full coordination for any occasion.',
+    image: '/images/dj-09.webp',
+    objectPosition: 'center center',
   },
 ];
 
@@ -75,54 +84,112 @@ export interface SpotlightSetup {
 
 export const SIGNATURE_SETUPS: SpotlightSetup[] = [
   {
-    id: 'temple-mandapa',
-    title: 'Carved Heritage Temple Mandapa',
-    category: 'Muhurtham Mandapa',
-    location: 'Taralabalu Convention Hall',
+    id: 'crimson-arch-mandap',
+    title: 'Carved Pillar & Crimson Rose Stage',
+    category: 'Flower Decoration',
+    location: 'Davangere Convention Hall',
     summary:
-      'Eight-pillar antique gold-finished temple pavilion adorned with maroon velvet pearl torans, aisle runners, and coordinated guest seating.',
-    image: '/images/hero-mobile.jpg',
-    highlights: ['Antique Carved Pillars', 'Maroon & Pearl Toran', 'Coordinated Aisle Carpet'],
+      'Sculpted white carved pillars crowned with dense red-rose arches, cascading jasmine strings, and twin brass ceremonial lamps.',
+    image: '/images/flower-18.webp',
+    highlights: ['Fresh Crimson Roses', 'Carved Ivory Pillars', 'Brass Ceremonial Lamps'],
   },
   {
-    id: 'wisteria-wave',
-    title: 'Wisteria Waterfall & Rose Wave Stage',
-    category: 'Engagement & Reception',
-    location: 'Davangere City Hall',
+    id: 'chandelier-mandap',
+    title: 'Antique Gold Pillar & Chandelier Pavilion',
+    category: 'Marriage Function',
+    location: 'Taralabalu Convention',
     summary:
-      'Sweeping white architectural wave panels studded with crimson and ivory blooms beneath an expansive cascading wisteria canopy.',
-    image: '/images/stage-wisteria-portrait.jpg',
-    highlights: ['Wisteria Floral Ceiling', 'Monogram Centerpiece', 'Gerbera Stage Border'],
+      'Ornate metallic-gold carved pillars paired with a crystal chandelier, lush floral overhang, and royal carved wedding seating.',
+    image: '/images/flower-16.webp',
+    highlights: ['Crystal Chandelier', 'Gold Carved Pillars', 'Lush Foliage Canopy'],
   },
   {
-    id: 'lotus-grandeur',
-    title: 'Golden Lotus & Crystal Canopy Stage',
-    category: 'Reception Showcase',
-    location: 'Davangere Grand Convention',
-    summary:
-      'Layered gold-rimmed lotus arches framing a fresh rose floral dome, paired with crystal chandeliers and golden geometric side alcoves.',
-    image: '/images/hero-desktop.jpg',
-    highlights: ['Fresh Rose Floral Dome', 'Crystal Chandeliers', 'Custom Couple Seating'],
-  },
-  {
-    id: 'royal-welcome',
-    title: 'Aalavattam & Brass Deepa Entry',
-    category: 'Bridal & Groom Procession',
+    id: 'marigold-dome',
+    title: 'Tent House & Marigold Dome Canopy',
+    category: 'Tent House & Decor',
     location: 'Davangere Banquet',
     summary:
-      'Traditional costumed attendants with crimson-and-gold royal fans and brass oil lamps escorting the couple onto an illuminated stage.',
-    image: '/images/entry-royal-dancers.jpg',
-    highlights: ['Aalavattam Fan Bearers', 'Brass Deepa Artists', 'Synchronized Stage Lighting'],
+      'Weather-ready tent house pavilion dressed with tiered yellow marigold and white jasmine garlands over brass ceremonial bells.',
+    image: '/images/flower-14.webp',
+    highlights: ['Tent House Structure', 'Marigold & Mogra Dome', 'Warm Stage Uplighting'],
   },
   {
-    id: 'chappara-pandal',
-    title: 'Traditional Coconut-Leaf Chappara',
-    category: 'Home & Temple Entrance',
-    location: 'Shivkumar Swamy Nagar',
+    id: 'cold-spark-entry',
+    title: 'Cold-Spark Fountain & Cloud Walk Entry',
+    category: 'Special Entry & Effects',
+    location: 'Davangere Reception Lawn',
     summary:
-      'Artisanal woven coconut-frond entrance pavilion crowned with golden kalasha finials, Ganesha motif, and fresh marigold-jasmine strings.',
-    image: '/images/chappara-night.jpg',
-    highlights: ['Hand-Woven Pandal', 'Kalasha & Ganesha Crest', 'Marigold & Jasmine Toran'],
+      'Dramatic synchronized smokeless cold-pyro fountains framing a rolling low-fog aisle for an unforgettable grand couple entrance.',
+    image: '/images/entry-05.webp',
+    highlights: ['Smokeless Cold Sparks', 'Low-Fog Cloud Floor', 'Synchronized Music Cue'],
+  },
+  {
+    id: 'ballroom-dj',
+    title: "Melody's Program & Live DJ Arena",
+    category: 'Light Music / DJ',
+    location: 'Davangere Gala Hall',
+    summary:
+      'Full club-grade DJ console, melody program stage audio, intelligent beam lighting, and high-clarity sound for any occasion.',
+    image: '/images/dj-08.webp',
+    highlights: ['Concert Truss Lighting', "Melody's Program Audio", 'Floral Dance Floor'],
+  },
+];
+
+export interface EventReelItem {
+  id: string;
+  title: string;
+  category: GalleryCategory;
+  duration: string;
+  venue: string;
+  poster: string;
+  frames: string[];
+  description: string;
+}
+
+export const EVENT_REELS: EventReelItem[] = [
+  {
+    id: 'reel-floral',
+    title: 'Grand Lotus & Rose Stage Reveal',
+    category: 'Flower Decoration',
+    duration: '0:42 Showcase',
+    venue: 'Davangere Convention',
+    poster: '/images/flower-25.webp',
+    frames: ['/images/flower-25.webp', '/images/flower-20.webp', '/images/flower-18.webp'],
+    description:
+      'Explore three statement floral reception transformations—crimson lotus petals, golden arches, and fresh rose-carved pillars.',
+  },
+  {
+    id: 'reel-entry',
+    title: 'Cold-Spark & Mirror Aisle Grand Entry',
+    category: 'Special Entry & Effects',
+    duration: '0:35 Showcase',
+    venue: 'Outdoor Lawn Gala',
+    poster: '/images/entry-05.webp',
+    frames: ['/images/entry-05.webp', '/images/entry-11.webp', '/images/wedding-25.webp'],
+    description:
+      'Walk through synchronized cold pyro fountains, low-lying cloud effects, and fairy-lit reflective mirror aisles.',
+  },
+  {
+    id: 'reel-dj',
+    title: "Melody's Program, DJ & Lighting",
+    category: 'Light Music & DJ',
+    duration: '0:50 Showcase',
+    venue: 'Davangere Ballroom',
+    poster: '/images/dj-09.webp',
+    frames: ['/images/dj-09.webp', '/images/dj-08.webp', '/images/wedding-21.webp'],
+    description:
+      'High-energy sangeet floors lit with intelligent beam arrays, crystal chandeliers, and curated live music sets.',
+  },
+  {
+    id: 'reel-catering',
+    title: 'Traditional Banana-Leaf & Brass Buffet',
+    category: 'Catering',
+    duration: '0:45 Showcase',
+    venue: 'Davangere Dining Hall',
+    poster: '/images/catering-09.webp',
+    frames: ['/images/catering-09.webp', '/images/catering-05.webp', '/images/catering-01.webp'],
+    description:
+      'From heritage banana-leaf hospitality served with brass buckets to mirror-finished buffet counters.',
   },
 ];
 
@@ -137,25 +204,25 @@ export const PROCESS_STEPS: ProcessStep[] = [
     step: '01',
     title: 'Enquiry & Vision Call',
     description:
-      'Share your event date, Davangere or Central Karnataka venue, guest count, and preferred style via WhatsApp or phone.',
+      'Connect with Rakesh M and our Davangere team to share your occasion date, venue, guest count, and required services.',
   },
   {
     step: '02',
     title: 'Concept & Transparent Quote',
     description:
-      'Walk through curated mandapa, stage, floral, and catering blueprints tailored to your budget with zero hidden surprises.',
+      'Review tailored tent house, flower decoration, catering, photography, DJ/melody, and special-entry blueprints.',
   },
   {
     step: '03',
-    title: 'Artisanal Production',
+    title: 'Full Team Preparation',
     description:
-      'Our in-house carpentry, floral artists, lighting riggers, and hospitality partners craft every backdrop and detail ahead of schedule.',
+      'Our florists, chefs, mehandi artists, make-up stylists, photographers, and AV crew prepare every detail ahead of schedule.',
   },
   {
     step: '04',
-    title: 'Seamless Execution',
+    title: 'Memorable Execution',
     description:
-      'Dedicated on-ground coordinators manage rituals, couple entries, catering flow, and stage transitions so your family simply celebrates.',
+      'Dedicated on-ground coordination manages rituals, stage programs, dining hospitality, and grand entries effortlessly.',
   },
 ];
 
@@ -171,78 +238,78 @@ export interface CeremonyItem {
 
 export const CEREMONY_ITEMS: CeremonyItem[] = [
   {
-    id: 'muhurtham',
-    name: 'Kalyana Muhurtham & Courtyard Mandapa',
-    tag: 'Sacred Vows',
-    duration: 'Full Morning Session',
+    id: 'marriage-engagement',
+    name: 'Marriage, Engagement & Photography Coverage',
+    tag: 'Wedding & Photo/Video',
+    duration: 'Full Day Production',
     description:
-      'Grand carved temple mandapas installed in banquet halls or circular courtyards with traditional Balaji crests, rich velvet drapes, and acoustic coordination.',
+      'Complete Vedic muhurtham and engagement coordination paired with candid photography, cinematic videography, and bridal make-up artists.',
     deliverables: [
-      'Carved pillar mandapa with fresh garlands',
-      'Purohit & homa-kund platform arrangement',
-      'Bridal/groom Aalavattam royal entry troupe',
+      'Antique gold & rose-carved wedding mandapa',
+      'Candid photography & cinematic 4K videography team',
+      'Professional bridal make-up & saree draping artists',
     ],
-    image: '/images/mandap-courtyard.jpg',
+    image: '/images/wedding-22.webp',
   },
   {
-    id: 'reception',
-    name: 'Evening Reception & Sangeet Gala',
-    tag: 'Grand Stage',
-    duration: '5 – 6 Hours',
+    id: 'tent-flower-decor',
+    name: 'Tent House & Bespoke Flower Decoration',
+    tag: 'Tent House & Floristry',
+    duration: 'Custom Venue Setup',
     description:
-      'Statement architectural backdrops—from slatted rose arches to emerald-and-gold monograms—engineered for photography and cinematic stage lighting.',
+      'Full tent house structures, waterproof canopies, guest seating, lotus-petal backdrops, marigold domes, and outdoor mandapas.',
     deliverables: [
-      'Custom monogram & floral stage elevation',
-      'Warm wash, par-can & spotlight trussing',
-      'VIP dining & buffet decor styling',
+      'Complete tent house roofing, carpeting & seating',
+      'Fresh rose, jasmine, orchid & marigold floristry',
+      'Entrance arches, pathway vases & chandelier draping',
     ],
-    image: '/images/stage-arch-emerald.jpg',
+    image: '/images/flower-11.webp',
   },
   {
-    id: 'royal-entry',
-    name: 'Aalavattam & Brass Deepa Procession',
-    tag: 'Ceremonial Entry',
-    duration: 'Event Highlight',
+    id: 'catering-dining',
+    name: 'Traditional & Buffet Catering Services',
+    tag: 'Catering',
+    duration: 'Breakfast, Lunch & Dinner',
     description:
-      'Choreographed traditional Karnataka welcome troupes carrying crimson-and-gold Aalavattam fans and brass lamps as the couple walks to the stage.',
+      'Authentic Karnataka banana-leaf feasts served in traditional attire alongside gleaming brass chafing-dish buffets and live counters.',
     deliverables: [
-      'Traditional costumed lamp & fan bearers',
-      'Synchronized floral shower & dhol cues',
-      'Spotlit aisle progression for photography',
+      'Traditional banana-leaf sadya & brass vessel service',
+      'Multi-cuisine gourmet buffet & live chaat counters',
+      'Uniformed, gloved hospitality & dining stewards',
     ],
-    image: '/images/entry-royal-dancers.jpg',
+    image: '/images/catering-05.webp',
   },
   {
-    id: 'home-chappara',
-    name: 'Chappara, Naming & Griha Pravesha',
-    tag: 'Home Ceremonies',
-    duration: '1 – 2 Days',
+    id: 'mehandi-makeup',
+    name: 'Bridal Mehandi & Make-up Styling',
+    tag: 'Mehandi & Make-up',
+    duration: '4 – 6 Hours',
     description:
-      'Authentic Karnataka home welcome pandals woven from fresh coconut fronds, adorned with jasmine, chrysanthemum garlands, and evening fairy lights.',
+      'Intricate bridal peacock henna artistry paired with HD/airbrush bridal make-up artists, velvet bolster seating, and warm lighting.',
     deliverables: [
-      'Traditional woven chappara & pillars',
-      'House facade illumination & toran',
-      'Intimate home dining & seating setup',
+      'Bridal & family organic dark-stain henna artists',
+      'Certified bridal & reception make-up stylists',
+      'Velvet cushion & marigold backdrop seating',
     ],
-    image: '/images/chappara-night.jpg',
+    image: '/images/mehandi-07.webp',
   },
   {
-    id: 'atrium-draping',
-    name: 'Atrium Draping & Live Cinema Support',
-    tag: 'Hall Transformation',
-    duration: 'Multi-Event Setup',
+    id: 'melody-dj-entry',
+    name: "Melody's Program, Light Music/DJ & Special Entry",
+    tag: 'Entertainment & Effects',
+    duration: 'Sangeet, Reception & Corporate',
     description:
-      'Vibrant radial canopy draping across circular hall skylights paired with studio lighting rigs and coordinated camera angles.',
+      "Live Melody's Program singers, high-energy DJ setups, smokeless cold-spark fountains, low-lying cloud floors, and reflective mirror aisles.",
     deliverables: [
-      'Radial skylight & ceiling fabric canopies',
-      'Studio lighting & gimbal team clearance',
-      'Seamless day-to-evening decor transitions',
+      "Live Melody's Program orchestra & concert DJ rig",
+      'Cold-spark pyro fountains & dry-ice cloud entry',
+      'Reflective mirror aisle & fairy-lit garden walkways',
     ],
-    image: '/images/mandap-atrium-cinema.jpg',
+    image: '/images/entry-11.webp',
   },
 ];
 
-export type PackageCategory = 'Weddings' | 'Receptions' | 'Home & Corporate';
+export type PackageCategory = 'Marriage & Engagement' | 'Catering & Tent House' | 'Birthday, Corporate & DJ';
 
 export interface PackageTier {
   id: string;
@@ -256,136 +323,134 @@ export interface PackageTier {
 }
 
 export const PACKAGES_BY_CATEGORY: Record<PackageCategory, PackageTier[]> = {
-  Weddings: [
+  'Marriage & Engagement': [
     {
       id: 'wed-essential',
-      tier: 'Essential Muhurtham',
+      tier: 'Essential Mandapa',
       priceGuide: 'Custom Quote • Intimate',
       guestRange: '150 – 350 Guests',
-      summary: 'Crisp traditional mandapa, home chappara entrance, and ceremony coordination.',
+      summary: 'Crisp floral mandapa, traditional entrance arch, and muhurtham coordination.',
       features: [
-        'Traditional 4-pillar carved mandapa setup',
-        'Fresh marigold & jasmine entrance toran',
-        'Stage carpet, couple seating & backdrop drape',
-        'Dedicated on-site coordinator on wedding day',
+        'Traditional carved floral mandapa setup',
+        'Fresh marigold & jasmine entrance garlands',
+        'Couple sofa, stage carpet & warm lighting',
+        'Dedicated on-site coordinator',
       ],
     },
     {
       id: 'wed-signature',
-      tier: 'Signature Kalyana',
+      tier: 'Signature Celebration',
       badge: 'Recommended',
       priceGuide: 'Most Popular • Davangere',
       guestRange: '400 – 1,000 Guests',
-      summary: 'Complete Chappara, Muhurtham Mandapa, Royal Entry, and Reception stage styling.',
+      summary: 'Flower Decor, Mehandi, Bridal Make-up, Photography & Cold-Spark Special Entry.',
       highlighted: true,
       features: [
-        '8-pillar Grand Temple Mandapa with pearl torans',
-        'Woven coconut-leaf home Chappara & marigold garlands',
-        'Aalavattam & brass deepa ceremonial entry troupe',
-        'Custom floral reception stage with monogram',
-        'Full ambient hall lighting & aisle runner',
+        'Antique gold & chandelier wedding mandapa',
+        'Bridal Mehandi lounge & bridal make-up styling',
+        'Photography & videography coverage',
+        'Cold-spark fountain & low-fog couple entry',
+        'Custom lotus or crimson-rose reception stage',
       ],
     },
     {
       id: 'wed-royal',
       tier: 'Royal All-Inclusive',
-      priceGuide: 'Turnkey Luxury Production',
+      priceGuide: 'Turnkey All-9-Services',
       guestRange: '1,000 – 2,500+ Guests',
-      summary: 'End-to-end 3-day wedding management, luxury floral domes, catering hospitality & AV.',
+      summary: "Complete 2–3 day production: Tent House, Decor, Catering, DJ, Melody's, Photo & Make-up.",
       features: [
-        'Home Chappara + Multi-Event Venue Production',
-        'Wisteria & Lotus Dome bespoke reception stage',
-        'Hospitality & curated South/North Indian catering coordination',
-        'Cinema-grade lighting truss & sound engineering',
-        'Dedicated hospitality & guest movement team',
+        'Full Tent House & multi-event flower decoration',
+        'Banana-leaf sadya & brass buffet catering',
+        "Melody's program + Sangeet DJ concert truss",
+        'Photography, videography, mehandi & make-up team',
+        'Cold-spark, cloud floor & mirror aisle entry',
       ],
     },
   ],
-  Receptions: [
+  'Catering & Tent House': [
     {
-      id: 'rec-essential',
-      tier: 'Classic Arch Stage',
-      priceGuide: 'Custom Quote • Evening',
-      guestRange: '200 – 450 Guests',
-      summary: 'Refined emerald-and-ivory arch backdrop, warm lighting, and royal couple seating.',
+      id: 'cat-essential',
+      tier: 'Traditional Banana-Leaf Feast',
+      priceGuide: 'Muhurtham & Home Dining',
+      guestRange: '150 – 400 Guests',
+      summary: 'Authentic South Indian festive menu served cleanly on fresh banana leaves.',
       features: [
-        '24-ft arched drape & floral crown backdrop',
-        'Carved royal couple sofa & floral urns',
-        'Warm stage par-lights & carpet border',
-        'Welcome standee & pathway floral stands',
+        'Multi-course Karnataka traditional sadya',
+        'Uniformed servers with brass serving buckets',
+        'Hygienic mineral water & dining table setup',
+        'Smooth batch-by-batch guest flow',
       ],
     },
     {
-      id: 'rec-signature',
-      tier: 'Blush Slats & Wisteria',
+      id: 'cat-signature',
+      tier: 'Tent House + Brass Buffet',
       badge: 'Recommended',
-      priceGuide: 'Most Requested • Gala',
-      guestRange: '500 – 1,200 Guests',
-      summary: 'Architectural slatted panels or sweeping wisteria ceiling with glowing monogram.',
+      priceGuide: 'Complete Dining & Venue',
+      guestRange: '400 – 1,200 Guests',
+      summary: 'Complete tent house dining hall setup with banana-leaf lunch & evening buffet.',
       highlighted: true,
       features: [
-        '36-ft layered architectural backdrop + wisteria ceiling',
-        'Custom gold initials monogram & chandelier accents',
-        'Fresh rose & gerbera front stage floral runner',
-        'Aalavattam or cold-spark couple grand entry',
-        'VIP family lounge & buffet table styling',
+        'Shaded tent house structure, tables & chair covers',
+        'Morning traditional banana-leaf wedding lunch',
+        'Evening mirror-finish brass buffet counters',
+        '2–3 live chaat, dosa or dessert counters',
       ],
     },
     {
-      id: 'rec-royal',
-      tier: 'Imperial Lotus Gala',
-      priceGuide: 'Bespoke Grandeur',
+      id: 'cat-royal',
+      tier: 'Grand Convention Banquet',
+      priceGuide: 'Multi-Cuisine Experience',
       guestRange: '1,200 – 2,500+ Guests',
-      summary: 'Signature golden lotus canopy with full concert lighting, live counters & hospitality.',
+      summary: 'Full-scale multi-cuisine dining islands, tent house marquee & VIP dining lounge.',
       features: [
-        '48-ft Golden Lotus & Fresh Rose Dome stage',
-        'Full convention hall ceiling drapes & chandelier grid',
-        'Curated banquet catering & live chaat/dessert counters',
-        'Live music / DJ audio & multi-camera coordination',
-        'End-to-end guest reception & valet marshals',
+        'South Indian, North Indian & continental spreads',
+        'Live mocktail, chaat & artisan sweet stations',
+        'Full tent house marquee, fans, lights & flooring',
+        'Dedicated VIP plated dining & stewards crew',
       ],
     },
   ],
-  'Home & Corporate': [
+  'Birthday, Corporate & DJ': [
     {
-      id: 'hc-essential',
-      tier: 'Home Ritual & Chappara',
-      priceGuide: 'Griha Pravesha • Naming',
-      guestRange: '50 – 200 Guests',
-      summary: 'Authentic coconut-frond chappara entrance, floral door torans, and home illumination.',
+      id: 'ent-essential',
+      tier: 'Birthday & Anniversary Gala',
+      priceGuide: 'Custom Theme Setup',
+      guestRange: '80 – 350 Guests',
+      summary: 'Floral backdrop, cake table styling, photography & cold-spark entry moment.',
       features: [
-        'Hand-woven coconut-leaf chappara with kalasha tops',
-        'Fresh marigold, mango-leaf & jasmine garlands',
-        'Warm serial facade lighting & pooja backdrop',
-        'Compact home catering & banana-leaf dining setup',
+        'Custom floral/balloon backdrop & stage carpet',
+        'Smokeless cold-spark fountains for cake cutting',
+        'Photography & highlight reel coverage',
+        'Buffet or high-tea catering coordination',
       ],
     },
     {
-      id: 'hc-signature',
-      tier: 'Corporate & Milestone Gala',
+      id: 'ent-signature',
+      tier: "Melody's Program & DJ Night",
       badge: 'Recommended',
-      priceGuide: 'Summits • Anniversaries',
-      guestRange: '150 – 600 Guests',
-      summary: 'Turnkey corporate launches, annual meets, and milestone birthday productions.',
+      priceGuide: 'Most Requested • Sangeet & Events',
+      guestRange: '300 – 1,200 Guests',
+      summary: "Live Melody's orchestra or pro DJ console with truss lighting & mirror aisle.",
       highlighted: true,
       features: [
-        'Branded architectural stage, LED/backdrop & podium',
-        'Conference seating, acoustic sound & wireless mics',
-        'Executive buffet & high-tea catering coordination',
-        'Registration desk, signage & stage flow crew',
+        "Live Melody's Program or Pro DJ sound rig",
+        'Intelligent truss beam & chandelier lighting',
+        'Reflective mirror aisle & cold-spark entry',
+        'Custom Kannada, Hindi & English playlists',
       ],
     },
     {
-      id: 'hc-royal',
-      tier: 'Grand Convention & Expo',
-      priceGuide: 'Full Venue Management',
-      guestRange: '600 – 2,000+ Guests',
-      summary: 'Complete convention hall transformation for large social summits and celebrations.',
+      id: 'ent-royal',
+      tier: 'Corporate & Public Event Stage',
+      priceGuide: 'Grand Public Production',
+      guestRange: '800 – 2,500+ Guests',
+      summary: 'Full tent house infrastructure, concert stage, PA audio, photography & catering.',
       features: [
-        'Multi-zone decor, atrium drapes & VIP lounges',
-        'Full-scale multi-cuisine banquet & hospitality service',
-        'Line-array sound, truss lighting & projection',
-        'End-to-end schedule & vendor command desk',
+        'Grand stage, tent house canopies & VIP seating',
+        "Live Melody's band + concert line-array DJ rig",
+        'Multi-camera photography & videography crew',
+        'End-to-end crowd flow & buffet management',
       ],
     },
   ],
@@ -402,142 +467,89 @@ export interface ServiceDetail {
 
 export const SERVICES_LIST: ServiceDetail[] = [
   {
-    id: 'wedding-production',
-    tag: '01 • Mandapa & Stage',
-    title: 'Bespoke Wedding & Reception Decor',
+    id: 'srv-tent',
+    tag: '01 • Tent House',
+    title: 'Tent House & Event Infrastructure',
     description:
-      'From heritage wooden temple mandapas to contemporary blush-slatted and wisteria-draped stages, every structure is custom-built for your venue proportions.',
-    highlights: ['Carved Temple Mandapas', 'Fresh Floral Canopies', 'Custom Couple Monograms'],
-    image: '/images/stage-blush-slats.jpg',
+      'Complete weather-proof pandals, German-hanger & traditional tent house structures, stage platforms, carpets, lighting, and guest seating for any occasion.',
+    highlights: ['Waterproof Canopies', 'Stage & Pandal Flooring', 'VIP Seating & Covers'],
+    image: '/images/flower-14.webp',
   },
   {
-    id: 'catering-hospitality',
-    tag: '02 • Culinary & Dining',
-    title: 'Curated Catering & Banquet Hospitality',
+    id: 'srv-flower',
+    tag: '02 • Flower Decoration',
+    title: 'Flower Decoration & Mandapas',
     description:
-      'Seamless coordination of authentic Karnataka traditional banana-leaf feasts, live gourmet counters, and hygienic buffet service for intimate to 2,500+ guest gatherings.',
-    highlights: ['Traditional Banana-Leaf Sadya', 'Multi-Cuisine Live Counters', 'Uniformed Service Staff'],
-    image: '/images/hero-desktop.jpg',
+      'Carved rose arches, lotus-petal reception backdrops, antique gold chandelier mandapas, and traditional marigold canopies.',
+    highlights: ['Rose & Jasmine Arches', 'Lotus Reception Stages', 'Outdoor Mandapas'],
+    image: '/images/flower-20.webp',
   },
   {
-    id: 'chappara-rituals',
-    tag: '03 • Sacred Traditions',
-    title: 'Chappara Pandals & Ceremonial Entries',
+    id: 'srv-entry',
+    tag: '03 • Special Entry & Effects',
+    title: 'Special Entry & Effects',
     description:
-      'Authentic coconut-leaf chappara entrances, golden kalasha tops, and choreographed Aalavattam & brass deepa couple processions rooted in local heritage.',
-    highlights: ['Coconut-Leaf Chappara', 'Marigold & Jasmine Torans', 'Aalavattam Royal Entry'],
-    image: '/images/chappara-day.jpg',
+      'Show-stopping smokeless cold-spark pyro fountains, rolling dry-ice cloud carpets, and fairy-lit reflective mirror aisles.',
+    highlights: ['Smokeless Cold Sparks', 'Low-Fog Cloud Floor', 'Reflective Mirror Aisle'],
+    image: '/images/entry-05.webp',
   },
   {
-    id: 'corporate-av',
-    tag: '04 • Full Execution',
-    title: 'Lighting, Sound, Corporate & Guest Flow',
+    id: 'srv-catering',
+    tag: '04 • Catering Services',
+    title: 'Catering Services',
     description:
-      'Complete technical execution including warm architectural par-lights, crystal chandeliers, clear PA audio, corporate stage branding, and schedule management.',
-    highlights: ['Architectural Stage Lighting', 'Corporate & Social Summits', 'End-to-End Vendor Control'],
-    image: '/images/mandap-atrium-cinema.jpg',
+      'Authentic Karnataka banana-leaf feasts served with warmth alongside mirror-finish brass buffet counters and live food stations.',
+    highlights: ['Banana-Leaf Sadya', 'Brass Chafing Buffets', 'Uniformed Dining Crew'],
+    image: '/images/catering-01.webp',
+  },
+  {
+    id: 'srv-dj',
+    tag: '05 • Light Music / DJ',
+    title: 'Light Music & Sangeet DJ',
+    description:
+      'Concert-quality line-array audio, intelligent moving-head lighting trusses, acoustic live musicians, and high-energy DJs.',
+    highlights: ['Ballroom & Lawn DJ Rigs', 'Acoustic Light Music', 'Concert Truss Lighting'],
+    image: '/images/dj-08.webp',
+  },
+  {
+    id: 'srv-photo',
+    tag: '06 • Photography & Videography',
+    title: 'Photography & Videography',
+    description:
+      'Candid wedding storytelling, traditional portrait coverage, pre-wedding shoots, and cinematic 4K highlight films.',
+    highlights: ['Candid Photography', '4K Wedding Films', 'Pre-Wedding & Event Shoots'],
+    image: '/images/wedding-20.webp',
+  },
+  {
+    id: 'srv-mehandi',
+    tag: '07 • Mehandi',
+    title: 'Bridal Mehandi & Festive Styling',
+    description:
+      'Experienced bridal and bridesmaid henna artists paired with velvet cushion seating, candlelight, and marigold accents.',
+    highlights: ['Bridal Peacock Designs', 'Organic Dark-Stain Henna', 'Styled Mehandi Lounge'],
+    image: '/images/mehandi-11.webp',
+  },
+  {
+    id: 'srv-makeup',
+    tag: '08 • Make-up Artist',
+    title: 'Bridal Make-up Artist',
+    description:
+      'Certified HD & airbrush bridal make-up stylists, hair artistry, and traditional South Indian saree & jewel draping.',
+    highlights: ['HD & Airbrush Make-up', 'Hair & Floral Styling', 'Traditional Saree Draping'],
+    image: '/images/wedding-25.webp',
+  },
+  {
+    id: 'srv-melody',
+    tag: "09 • Melody's Program",
+    title: "Melody's Program & Live Stage",
+    description:
+      "Soulful Kannada, Hindi & classical live orchestra performances, vocalists, and cultural stage programs for receptions, anniversaries, and public events.",
+    highlights: ['Live Vocalists & Orchestra', 'Kannada & Bollywood Hits', 'Concert Stage Audio'],
+    image: '/images/dj-09.webp',
   },
 ];
 
-export interface GalleryItem {
-  id: string;
-  title: string;
-  category: 'Mandapas' | 'Reception Stages' | 'Rituals & Entries' | 'Home & Chappara';
-  location: string;
-  image: string;
-  aspect: 'portrait' | 'landscape' | 'square';
-}
-
-export const GALLERY_ITEMS: GalleryItem[] = [
-  {
-    id: 'g1',
-    title: 'Eight-Pillar Carved Temple Mandapa',
-    category: 'Mandapas',
-    location: 'Taralabalu Hall, Davangere',
-    image: '/images/hero-mobile.jpg',
-    aspect: 'portrait',
-  },
-  {
-    id: 'g2',
-    title: 'Blush Rose & Vertical Slat Backdrop',
-    category: 'Reception Stages',
-    location: 'Davangere Banquet',
-    image: '/images/stage-blush-slats.jpg',
-    aspect: 'landscape',
-  },
-  {
-    id: 'g3',
-    title: 'Aalavattam & Brass Deepa Couple Entry',
-    category: 'Rituals & Entries',
-    location: 'Davangere',
-    image: '/images/entry-royal-dancers.jpg',
-    aspect: 'portrait',
-  },
-  {
-    id: 'g4',
-    title: 'Atrium Rainbow Drapes & Live Production',
-    category: 'Mandapas',
-    location: 'Davangere',
-    image: '/images/mandap-atrium-cinema.jpg',
-    aspect: 'portrait',
-  },
-  {
-    id: 'g5',
-    title: 'Wisteria Cascade & Gerbera Wave Stage',
-    category: 'Reception Stages',
-    location: 'Davangere',
-    image: '/images/stage-wisteria-portrait.jpg',
-    aspect: 'portrait',
-  },
-  {
-    id: 'g6',
-    title: 'Circular Courtyard Temple Mandapa',
-    category: 'Mandapas',
-    location: 'Central Karnataka',
-    image: '/images/mandap-courtyard.jpg',
-    aspect: 'portrait',
-  },
-  {
-    id: 'g7',
-    title: 'Evening Coconut-Leaf Chappara Entrance',
-    category: 'Home & Chappara',
-    location: 'Shivkumar Swamy Nagar',
-    image: '/images/chappara-night.jpg',
-    aspect: 'portrait',
-  },
-  {
-    id: 'g8',
-    title: 'Golden Lotus & Rose Dome Stage',
-    category: 'Reception Stages',
-    location: 'Davangere Convention',
-    image: '/images/hero-desktop.jpg',
-    aspect: 'landscape',
-  },
-  {
-    id: 'g9',
-    title: 'Daytime Marigold Chappara & Kalasha',
-    category: 'Home & Chappara',
-    location: 'Davangere Residence',
-    image: '/images/chappara-day.jpg',
-    aspect: 'portrait',
-  },
-  {
-    id: 'g10',
-    title: 'Emerald & Gold Arch Reception Stage',
-    category: 'Reception Stages',
-    location: 'Davangere',
-    image: '/images/stage-arch-emerald.jpg',
-    aspect: 'landscape',
-  },
-  {
-    id: 'g11',
-    title: 'Couple & Family Wave Stage Moment',
-    category: 'Rituals & Entries',
-    location: 'Davangere',
-    image: '/images/couple-stage-portrait.jpg',
-    aspect: 'portrait',
-  },
-];
+export const GALLERY_ITEMS: GalleryItem[] = ALL_GALLERY_ITEMS;
 
 export interface TestimonialItem {
   id: string;
@@ -552,28 +564,28 @@ export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 't1',
     author: 'Raghavendra & Sneha Kulkarni',
-    event: 'Two-Day Wedding & Reception',
+    event: 'Marriage Function, Flower Decor & Cold-Spark Entry',
     rating: 5,
     quote:
-      'Gandharvaa Events transformed our Taralabalu hall mandapa and evening reception stage beyond anything we imagined. Every marigold string and stage light was ready hours before muhurtham.',
+      'Rakesh and the Gandharvaa Events team transformed our Taralabalu hall with fresh crimson-rose pillars, crystal chandeliers, and a magical cloud-walk entry. Everything was ready before muhurtham.',
     location: 'Davangere',
   },
   {
     id: 't2',
     author: 'Manjunath Patil Family',
-    event: 'Home Chappara & Griha Pravesha',
+    event: 'Tent House, Catering & Muhurtham Photography',
     rating: 5,
     quote:
-      'From the woven coconut-leaf chappara at our doorstep to the banana-leaf dining hospitality for 300 relatives, the team handled everything calmly and respectfully.',
-    location: 'Shivkumar Swamy Nagar, Davangere',
+      'From the tent house seating and mandapa decor to the warm banana-leaf sadya served to 600+ guests, the catering and coordination team handled every detail calmly and respectfully.',
+    location: 'Shivukumar Swamy Badavane, Davangere',
   },
   {
     id: 't3',
     author: 'Dr. Kavitha & Pradeep Gowda',
-    event: 'Engagement & Aalavattam Entry',
+    event: "Mehandi, Make-up, Melody's Program & DJ",
     rating: 5,
     quote:
-      'Our guests still talk about the blush floral stage and the royal Aalavattam lamp entry. Transparent pricing and genuinely attentive coordination from day one.',
+      "Our guests loved the live Melody's program and DJ lighting, and the bridal make-up, mehandi, and photography turned out breathtaking.",
     location: 'Davangere',
   },
 ];

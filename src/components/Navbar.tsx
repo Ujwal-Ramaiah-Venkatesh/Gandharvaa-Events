@@ -59,7 +59,7 @@ export function Navbar({ activeSection, onNavigateHome, onOpenBooking }: NavbarP
           aria-label="Scroll to top"
         >
           <img
-            src="/brand/logo-emblem.png"
+            src="/images/logo-emblem.png"
             alt={`${BRAND.name} Emblem`}
             className="h-10 w-10 shrink-0 rounded-full object-cover shadow-sm transition-transform duration-300 group-hover:scale-105 md:h-11 md:w-11"
           />
@@ -67,8 +67,9 @@ export function Navbar({ activeSection, onNavigateHome, onOpenBooking }: NavbarP
             <span className="block truncate font-serif text-base font-semibold tracking-tight text-brand-deep sm:text-lg">
               {BRAND.name}
             </span>
-            <span className="block truncate text-[10px] font-medium uppercase tracking-[0.18em] text-muted sm:text-[11px]">
-              {BRAND.city} • Bespoke Events
+            <span className="block truncate text-[10px] font-medium uppercase tracking-[0.16em] text-muted sm:text-[11px]">
+              <span className="sm:hidden">{BRAND.city} • Events</span>
+              <span className="hidden sm:inline">{BRAND.city} • {BRAND.tagline}</span>
             </span>
           </div>
         </button>
@@ -119,7 +120,7 @@ export function Navbar({ activeSection, onNavigateHome, onOpenBooking }: NavbarP
         <div className="flex shrink-0 items-center gap-2">
           <a
             href={BRAND.phoneHref}
-            className="hidden items-center gap-1.5 rounded-md border border-brand/25 bg-white px-3 py-2 text-xs font-semibold text-brand transition-all hover:border-accent hover:bg-brand-tint lg:inline-flex"
+            className="hidden items-center gap-1.5 rounded-lg border border-brand/25 bg-white px-3 py-2 text-xs font-semibold text-brand transition-all hover:border-accent hover:bg-brand-tint lg:inline-flex"
           >
             <Phone className="h-3.5 w-3.5 text-accent" />
             <span>Call</span>
@@ -128,7 +129,7 @@ export function Navbar({ activeSection, onNavigateHome, onOpenBooking }: NavbarP
           <button
             type="button"
             onClick={onOpenBooking}
-            className="group inline-flex items-center gap-1.5 rounded-md border border-accent/50 bg-brand px-3 py-2 text-xs font-semibold uppercase tracking-wider text-white shadow-sm transition-all hover:bg-brand-dark hover:shadow-md sm:px-4"
+            className="group inline-flex items-center gap-1.5 rounded-lg border border-accent/50 bg-brand px-3 py-2 text-xs font-semibold uppercase tracking-wider text-white shadow-sm transition-all hover:bg-brand-dark hover:shadow-md sm:px-4"
           >
             <span className="md:hidden">Book Now</span>
             <span className="hidden md:inline lg:hidden">Book</span>

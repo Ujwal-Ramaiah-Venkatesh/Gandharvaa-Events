@@ -13,11 +13,11 @@ import { BRAND, TESTIMONIALS } from '../data/siteData';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 
 const EVENT_TYPES = [
-  'Wedding & Temple Mandapa',
-  'Evening Reception Stage',
-  'Haldi / Mehendi / Sangeet',
-  'Home Chappara / Griha Pravesha / Naming',
-  'Corporate Function / Milestone Party',
+  'Marriage Function',
+  'Engagement Function',
+  'Birthday Parties & Anniversaries',
+  'Corporate Events & Public Events',
+  'Tent House / Catering / DJ / Any Occasion',
 ];
 
 export function TestimonialsBookingSection() {
@@ -94,8 +94,11 @@ export function TestimonialsBookingSection() {
               <h3 className="mt-3 font-serif text-2xl font-semibold sm:text-3xl">
                 Plan With {BRAND.name}
               </h3>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-accent-light">
+                {BRAND.founder} • {BRAND.experience}
+              </p>
               <p className="mt-2 text-sm text-white/80">
-                Meet our planners in {BRAND.city} or send your ceremony dates on WhatsApp for an
+                Meet our planners in {BRAND.city} or send your occasion dates on WhatsApp for an
                 immediate response.
               </p>
 

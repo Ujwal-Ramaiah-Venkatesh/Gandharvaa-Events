@@ -5,6 +5,7 @@ import { Hero } from './components/Hero';
 import { ExperienceFinder } from './components/ExperienceFinder';
 import { CelebrationsGrid } from './components/CelebrationsGrid';
 import { SignatureShowcase } from './components/SignatureShowcase';
+import { EventReelsSection } from './components/EventReelsSection';
 import { AboutProcessSection } from './components/AboutProcessSection';
 import { ExperienceCatalog } from './components/ExperienceCatalog';
 import { WeddingAccordion } from './components/WeddingAccordion';
@@ -32,9 +33,13 @@ export default function App() {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalPrefill, setModalPrefill] = useState<BookingPrefill | undefined>(undefined);
 
-  // Dismiss splash smoothly within ~1.4s
+  // Always show SplashLoader on initial load / reload and reset scroll to top: 0
   useEffect(() => {
-    const timer = window.setTimeout(() => setShowSplash(false), 1400);
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+    const timer = window.setTimeout(() => setShowSplash(false), 1200);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -77,7 +82,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-canvas text-ink">
-      <SplashLoader visible={showSplash} />
+      <SplashLoader visible={showSplash} onDismiss={() => setShowSplash(false)} />
 
       <Navbar
         activeSection={activeSection}
@@ -101,6 +106,8 @@ export default function App() {
         <CelebrationsGrid onSelectCategory={(title) => openBookingModal(title)} />
 
         <SignatureShowcase onBookSetup={(setupTitle) => openBookingModal(setupTitle)} />
+
+        <EventReelsSection onBookProduction={(title) => openBookingModal(title)} />
 
         <AboutProcessSection />
 

@@ -4,10 +4,10 @@ import { Users, Clock, Check, ArrowRight, Sparkles } from 'lucide-react';
 
 type CatalogFilter =
   | 'All'
-  | 'Mandapa & Decor'
-  | 'Dining & Hospitality'
-  | 'Entries & Artists'
-  | 'Corporate & MICE';
+  | 'Wedding & Decor'
+  | 'Catering'
+  | 'Mehandi'
+  | 'Music, DJ & Entries';
 
 interface CatalogExperience {
   id: string;
@@ -17,84 +17,77 @@ interface CatalogExperience {
   leadTime: string;
   description: string;
   image: string;
-  tags: [string, string];
 }
 
 const CATALOG_ITEMS: CatalogExperience[] = [
   {
     id: 'cat-1',
-    title: 'Carved 8-Pillar Temple Mandapa',
-    category: 'Mandapa & Decor',
+    title: 'Carved Pillar & Crimson Rose Stage',
+    category: 'Wedding & Decor',
     capacity: '250 – 2,500+ Guests',
     leadTime: '10 Days Notice',
     description:
-      'Antique gold carved pillars with maroon velvet pearl torans, aisle runner, and coordinated guest seating.',
-    image: '/images/hero-mobile.jpg',
-    tags: ['Traditional Muhurtham', 'Fresh Garlands'],
+      'Sculpted ivory pillars crowned with dense crimson roses, cascading jasmine, and twin brass ceremonial lamps.',
+    image: '/images/flower-18.webp',
   },
   {
     id: 'cat-2',
-    title: 'Aalavattam & Brass Deepa Troupe',
-    category: 'Entries & Artists',
-    capacity: '150 – 2,000+ Guests',
+    title: 'Traditional Banana-Leaf & Brass Buffet',
+    category: 'Catering',
+    capacity: '150 – 2,500+ Guests',
     leadTime: '7 Days Notice',
     description:
-      'Choreographed traditional welcome artists with crimson-gold royal fans, brass lamps, and ceremonial music.',
-    image: '/images/entry-royal-dancers.jpg',
-    tags: ['Vetted Artists', 'Grand Procession'],
+      'Authentic Karnataka banana-leaf feasts alongside mirror-finish brass chafing-dish buffets and uniformed staff.',
+    image: '/images/catering-09.webp',
   },
   {
     id: 'cat-3',
-    title: 'Blush Rose & Slatted Gala Stage',
-    category: 'Mandapa & Decor',
-    capacity: '300 – 1,500 Guests',
-    leadTime: '7 Days Notice',
+    title: 'Cold-Spark Fountain & Cloud Walk',
+    category: 'Music, DJ & Entries',
+    capacity: '150 – 2,000+ Guests',
+    leadTime: '5 Days Notice',
     description:
-      'Modern vertical wood slat backdrop framed with dense pink-ivory floral arches, gold stands, and warm chandeliers.',
-    image: '/images/stage-blush-slats.jpg',
-    tags: ['Reception Favorite', 'Monogram Ready'],
+      'Smokeless cold pyro fountains and low-lying dry-ice fog framing a grand musical couple entrance.',
+    image: '/images/entry-05.webp',
   },
   {
     id: 'cat-4',
-    title: 'Traditional Banana-Leaf & Live Dining',
-    category: 'Dining & Hospitality',
-    capacity: '100 – 2,500+ Guests',
-    leadTime: '7 Days Notice',
+    title: 'Sangeet Concert DJ & Truss Lights',
+    category: 'Music, DJ & Entries',
+    capacity: '200 – 2,000+ Guests',
+    leadTime: '5 Days Notice',
     description:
-      'Authentic Karnataka festive feasts, live chaat and dessert counters, styled buffet canopies, and uniformed servers.',
-    image: '/images/hero-desktop.jpg',
-    tags: ['Hygienic Service', 'Multi-Cuisine'],
+      'Club-grade DJ console, acoustic light music sets, line-array speakers, and intelligent moving-head lighting.',
+    image: '/images/dj-09.webp',
   },
   {
     id: 'cat-5',
-    title: 'Coconut-Leaf Chappara & Illumination',
-    category: 'Mandapa & Decor',
-    capacity: '50 – 500 Guests',
-    leadTime: '3 Days Notice',
+    title: 'Bridal Peacock Mehandi & Lounge',
+    category: 'Mehandi',
+    capacity: '50 – 400 Guests',
+    leadTime: '4 Days Notice',
     description:
-      'Hand-woven green coconut-frond entrance pavilion topped with golden kalashas and fresh marigold-jasmine festoons.',
-    image: '/images/chappara-day.jpg',
-    tags: ['Home Ceremonies', 'Griha Pravesha'],
+      'Intricate organic bridal and family henna artistry paired with velvet bolsters and warm candlelight.',
+    image: '/images/mehandi-07.webp',
   },
   {
     id: 'cat-6',
-    title: 'Corporate Summits, AV & Stage Production',
-    category: 'Corporate & MICE',
-    capacity: '100 – 2,000+ Guests',
-    leadTime: '5 Days Notice',
+    title: 'Antique Gold Pillar & Chandelier Mandapa',
+    category: 'Wedding & Decor',
+    capacity: '250 – 1,500 Guests',
+    leadTime: '7 Days Notice',
     description:
-      'Full hall draping, truss lighting, crystal clear PA sound, registration desks, and executive dining management.',
-    image: '/images/mandap-atrium-cinema.jpg',
-    tags: ['End-to-End AV', 'On-Site Crew'],
+      'Ornate antique gold carved pillars, crystal chandelier centerpiece, and royal couple seating.',
+    image: '/images/flower-16.webp',
   },
 ];
 
 const FILTER_TABS: CatalogFilter[] = [
   'All',
-  'Mandapa & Decor',
-  'Dining & Hospitality',
-  'Entries & Artists',
-  'Corporate & MICE',
+  'Wedding & Decor',
+  'Catering',
+  'Mehandi',
+  'Music, DJ & Entries',
 ];
 
 interface ExperienceCatalogProps {
@@ -117,13 +110,13 @@ export function ExperienceCatalog({ onEnquireExperience }: ExperienceCatalogProp
   };
 
   return (
-    <section id="experiences" className="bg-canvas py-16 sm:py-20">
+    <section id="experiences" className="bg-canvas py-14 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-md bg-brand-tint px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-brand">
               <Sparkles className="h-3.5 w-3.5 text-accent" />
-              Modular Experience Catalog
+              Modular Service Builder
             </span>
             <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-brand-deep sm:text-4xl">
               Mix & Match Services For Your Celebration
@@ -142,7 +135,6 @@ export function ExperienceCatalog({ onEnquireExperience }: ExperienceCatalogProp
           )}
         </div>
 
-        {/* Category Filter Pills */}
         <div className="mt-6 flex flex-wrap gap-2">
           {FILTER_TABS.map((tab) => {
             const active = tab === activeFilter;
@@ -163,7 +155,6 @@ export function ExperienceCatalog({ onEnquireExperience }: ExperienceCatalogProp
           })}
         </div>
 
-        {/* Modular Cards Grid */}
         <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item, idx) => {
             const isPicked = shortlisted.includes(item.title);

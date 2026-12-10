@@ -17,11 +17,11 @@ interface BookingModalProps {
 }
 
 const MODAL_EVENT_TYPES = [
-  'Wedding & Temple Mandapa',
-  'Evening Reception Stage',
-  'Home Chappara / Griha Pravesha',
-  'Corporate Function / Summit',
-  'Haldi / Mehendi / Milestone',
+  'Marriage Function',
+  'Engagement Function',
+  'Birthday Parties & Anniversaries',
+  'Corporate Events & Public Events',
+  'Tent House / Catering / DJ / Any Occasion',
 ];
 
 const GUEST_CHIPS = ['Up to 150', '150 – 450', '450 – 1,000', '1,000 – 2,500+'];

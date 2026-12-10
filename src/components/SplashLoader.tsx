@@ -3,42 +3,46 @@ import { BRAND } from '../data/siteData';
 
 interface SplashLoaderProps {
   visible: boolean;
+  onDismiss: () => void;
 }
 
-export function SplashLoader({ visible }: SplashLoaderProps) {
+export function SplashLoader({ visible, onDismiss }: SplashLoaderProps) {
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
           key="splash"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.45, ease: 'easeInOut' } }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-brand-deep px-6 text-center"
+          exit={{ opacity: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } }}
+          onClick={onDismiss}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') onDismiss();
+          }}
+          aria-label="Enter Gandharvaa Events"
+          className="fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-center bg-[#F8F4EA] px-6 text-center"
         >
+          {/* Delicate royal invitation-style corner hairlines */}
+          <div aria-hidden="true" className="pointer-events-none fixed inset-5 sm:inset-8">
+            <span className="absolute left-0 top-0 h-6 w-6 border-l border-t border-[#C89F58]/50" />
+            <span className="absolute right-0 top-0 h-6 w-6 border-r border-t border-[#C89F58]/50" />
+            <span className="absolute bottom-0 left-0 h-6 w-6 border-b border-l border-[#C89F58]/50" />
+            <span className="absolute bottom-0 right-0 h-6 w-6 border-b border-r border-[#C89F58]/50" />
+          </div>
+
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
-            className="flex flex-col items-center"
+            initial={{ opacity: 0, y: 10, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="relative flex flex-col items-center"
           >
+            {/* Authentic Royal Burgundy & Antique Gold Logo on matching warm alabaster */}
             <img
-              src="/brand/logo-gold.png"
+              src="/images/logo-full-light.png"
               alt={BRAND.name}
-              className="h-40 w-40 object-contain sm:h-48 sm:w-48"
+              className="h-auto w-60 object-contain sm:w-80"
             />
-
-            <div className="mt-4 h-[2px] w-44 overflow-hidden rounded-full bg-white/15">
-              <motion.div
-                initial={{ x: '-100%' }}
-                animate={{ x: '0%' }}
-                transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-                className="h-full w-full bg-accent"
-              />
-            </div>
-
-            <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-accent">
-              DAVANGERE, KARNATAKA
-            </p>
           </motion.div>
         </motion.div>
       )}

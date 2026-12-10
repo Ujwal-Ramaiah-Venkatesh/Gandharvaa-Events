@@ -10,11 +10,11 @@ interface ExperienceFinderProps {
 }
 
 const OCCASIONS = [
-  'Wedding & Temple Mandapa',
-  'Evening Reception Stage',
-  'Home Chappara / Griha Pravesha',
-  'Corporate Function / Summit',
-  'Haldi / Mehendi / Milestone',
+  'Marriage Function',
+  'Engagement Function',
+  'Birthday Parties & Anniversaries',
+  'Corporate & Public Events',
+  'Tent House / Catering / DJ / Any Occasion',
 ];
 
 const SCALES = ['Up to 150 Guests', '150 – 450 Guests', '450 – 1,000 Guests', '1,000 – 2,500+ Guests'];

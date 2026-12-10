@@ -124,9 +124,13 @@ export function BrochuresSection() {
                 return (
                   <div className="rounded-xl border border-brand/15 bg-white p-5 shadow-sm sm:p-7">
                     <div className="flex items-center justify-between border-b border-brand/10 pb-3">
-                      <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">
-                        Gandharvaa Events • Davangere
-                      </span>
+                      <div className="flex items-center gap-3">
+                        <img
+                          src="/images/logo-full-light.png"
+                          alt="Gandharvaa Events"
+                          className="h-10 w-auto object-contain"
+                        />
+                      </div>
                       <span className="rounded-md bg-brand-tint px-2 py-0.5 text-[10px] font-bold text-brand">
                         0{pageIdx + 1} / 0{previewBrochure.pages.length}
                       </span>
