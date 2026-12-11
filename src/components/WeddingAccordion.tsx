@@ -77,6 +77,8 @@ export function WeddingAccordion({ onBookCeremony }: WeddingAccordionProps) {
                             <img
                               src={item.image}
                               alt={item.name}
+                              loading="lazy"
+                              decoding="async"
                               className="h-full w-full object-cover"
                             />
                           </div>
@@ -131,6 +133,8 @@ export function WeddingAccordion({ onBookCeremony }: WeddingAccordionProps) {
                   <img
                     src={activeItem.image}
                     alt={activeItem.name}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-brand-deep via-brand-deep/20 to-transparent" />

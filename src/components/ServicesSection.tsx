@@ -8,7 +8,7 @@ interface ServicesSectionProps {
 
 export function ServicesSection({ onEnquireService }: ServicesSectionProps) {
   return (
-    <section id="services" className="bg-canvas-warm py-14 sm:py-16">
+    <section id="services" className="bg-canvas-warm py-8 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
@@ -25,20 +25,22 @@ export function ServicesSection({ onEnquireService }: ServicesSectionProps) {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-5 sm:mt-10 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
           {SERVICES_LIST.map((service, idx) => (
             <motion.article
               key={service.id}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.45, delay: idx * 0.07 }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.2) }}
               className="group flex flex-col overflow-hidden rounded-2xl border border-brand/15 bg-white shadow-sm transition-all hover:border-accent/60 hover:shadow-editorial"
             >
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-brand-deep">
                 <img
                   src={service.image}
                   alt={service.title}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-deep/75 via-transparent to-transparent" />

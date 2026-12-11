@@ -57,20 +57,20 @@ export function RealMomentsGallery({ onBookSetup }: RealMomentsGalleryProps) {
   const currentLightbox = lightboxIndex !== null ? filteredItems[lightboxIndex] : null;
 
   return (
-    <section id="gallery" className="bg-canvas py-14 sm:py-16">
+    <section id="gallery" className="bg-canvas py-8 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
             <span className="inline-block rounded-md bg-brand-tint px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-brand">
               Real Moments Gallery ({GALLERY_ITEMS.length} Photos)
             </span>
-            <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-brand-deep sm:text-4xl">
+            <h2 className="mt-2.5 font-serif text-2xl font-semibold tracking-tight text-brand-deep sm:mt-3 sm:text-4xl">
               Crafted Across Davangere & Beyond
             </h2>
           </div>
 
-          {/* Category Filter Tags with Counts */}
-          <div className="flex flex-wrap gap-2">
+          {/* Category Filter Tags with Counts — single swipeable row on mobile, wrapping cleanly on sm+ */}
+          <div className="-mx-4 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             {FILTERS.map((cat) => {
               const active = filter === cat;
               return (
@@ -82,7 +82,7 @@ export function RealMomentsGallery({ onBookSetup }: RealMomentsGalleryProps) {
                     setVisibleLimit(INITIAL_BATCH);
                     setLightboxIndex(null);
                   }}
-                  className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-all ${
+                  className={`shrink-0 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all sm:py-2 ${
                     active
                       ? 'border-brand bg-brand text-white shadow-sm'
                       : 'border-brand/15 bg-white text-ink/80 hover:border-accent hover:bg-brand-tint hover:text-brand'
@@ -96,7 +96,7 @@ export function RealMomentsGallery({ onBookSetup }: RealMomentsGalleryProps) {
         </div>
 
         {/* Uniform Responsive Grid */}
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-8 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
           {visibleItems.map((item, idx) => (
             <motion.figure
               key={item.id}
@@ -111,6 +111,7 @@ export function RealMomentsGallery({ onBookSetup }: RealMomentsGalleryProps) {
                 src={item.image}
                 alt={item.title}
                 loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-brand-deep/90 via-brand-deep/20 to-transparent opacity-85 transition-opacity group-hover:opacity-95" />

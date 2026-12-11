@@ -60,14 +60,14 @@ export function EventReelsSection({ onBookProduction }: EventReelsSectionProps) 
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-1 gap-5 sm:mt-8 sm:grid-cols-2 lg:grid-cols-4">
           {EVENT_REELS.map((reel, idx) => (
             <motion.article
               key={reel.id}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.4, delay: idx * 0.06 }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.35, delay: idx * 0.04 }}
               onClick={() => openReel(reel)}
               className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-brand/15 bg-brand-deep shadow-sm transition-all hover:-translate-y-1 hover:border-accent/60 hover:shadow-editorial"
             >
@@ -75,6 +75,8 @@ export function EventReelsSection({ onBookProduction }: EventReelsSectionProps) 
                 <img
                   src={reel.poster}
                   alt={reel.title}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-deep via-brand-deep/30 to-brand-deep/20" />

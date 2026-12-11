@@ -13,7 +13,7 @@ export function SplashLoader({ visible, onDismiss }: SplashLoaderProps) {
         <motion.div
           key="splash"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } }}
+          exit={{ opacity: 0, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } }}
           onClick={onDismiss}
           role="button"
           tabIndex={0}
@@ -39,8 +39,10 @@ export function SplashLoader({ visible, onDismiss }: SplashLoaderProps) {
           >
             {/* Authentic Royal Burgundy & Antique Gold Logo on matching warm alabaster */}
             <img
-              src="/images/logo-full-light.png"
+              src="/images/logo-full-light.webp"
               alt={BRAND.name}
+              fetchPriority="high"
+              decoding="async"
               className="h-auto w-60 object-contain sm:w-80"
             />
           </motion.div>

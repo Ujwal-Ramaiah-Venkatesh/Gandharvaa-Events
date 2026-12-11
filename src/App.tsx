@@ -39,7 +39,7 @@ export default function App() {
       window.history.scrollRestoration = 'manual';
     }
     window.scrollTo(0, 0);
-    const timer = window.setTimeout(() => setShowSplash(false), 1200);
+    const timer = window.setTimeout(() => setShowSplash(false), 750);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -81,7 +81,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-canvas text-ink">
+    <div className="min-h-screen overflow-x-clip bg-canvas text-ink">
       <SplashLoader visible={showSplash} onDismiss={() => setShowSplash(false)} />
 
       <Navbar

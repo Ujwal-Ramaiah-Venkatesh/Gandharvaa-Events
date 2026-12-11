@@ -1,5 +1,6 @@
 import { Home, LayoutGrid, Images, FileText, PhoneCall } from 'lucide-react';
 import { NavSectionId } from './Navbar';
+import { scrollToSection } from '../utils/scroll';
 
 interface MobileBottomNavProps {
   activeSection: NavSectionId;
@@ -54,7 +55,15 @@ export function MobileBottomNav({ activeSection, onNavigateHome }: MobileBottomN
           }
 
           return (
-            <a key={tab.id} href={tab.href} className={baseClasses}>
+            <a
+              key={tab.id}
+              href={tab.href}
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection(tab.id);
+              }}
+              className={baseClasses}
+            >
               <span
                 className={`flex h-7 w-10 items-center justify-center rounded-lg transition-colors ${
                   active ? 'bg-brand-tint text-brand' : ''

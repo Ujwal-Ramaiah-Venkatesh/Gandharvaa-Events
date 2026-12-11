@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, Sparkles, Star, Users, MapPin } from 'lucide-react';
 import { BRAND } from '../data/siteData';
+import { scrollToSection } from '../utils/scroll';
 
 interface HeroProps {
   onOpenBooking: () => void;
@@ -12,17 +13,17 @@ export function Hero({ onOpenBooking }: HeroProps) {
       id="home"
       className="hero-viewport relative flex w-full flex-col justify-center overflow-hidden bg-brand-deep md:justify-between"
     >
-      {/* Dual-View 16:9 Desktop & 9:16 Mobile Palace Ballroom Photography */}
-      <img
-        src="/images/hero-palace-desktop.webp"
-        alt="Grand Palace Wedding Ballroom with Crystal Chandeliers and Floral Mandapa"
-        className="hidden h-full w-full object-cover object-center brightness-[1.06] md:block md:absolute md:inset-0"
-      />
-      <img
-        src="/images/hero-palace-mobile.webp"
-        alt="Grand Palace Wedding Hall with Chandelier and Floral Mandapa"
-        className="absolute inset-0 h-full w-full object-cover object-center brightness-[1.08] md:hidden"
-      />
+      {/* Dual-View 16:9 Desktop & 9:16 Mobile Palace Ballroom Photography (loads only active viewport image) */}
+      <picture className="absolute inset-0 block h-full w-full">
+        <source media="(min-width: 768px)" srcSet="/images/hero-palace-desktop.webp" />
+        <img
+          src="/images/hero-palace-mobile.webp"
+          alt="Grand Palace Wedding Ballroom with Crystal Chandeliers and Floral Mandapa"
+          fetchPriority="high"
+          decoding="async"
+          className="h-full w-full object-cover object-center brightness-[1.08] md:brightness-[1.06]"
+        />
+      </picture>
 
       {/* Balanced Scrim — lighter at top & edges so chandelier, drapes & mandapa glow clearly */}
       <div
@@ -82,6 +83,10 @@ export function Hero({ onOpenBooking }: HeroProps) {
           <div className="mx-auto mt-5 flex w-full max-w-[280px] flex-col gap-2.5 sm:mt-8 sm:max-w-none sm:flex-row sm:justify-center sm:gap-3">
             <a
               href="#packages"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection('packages');
+              }}
               className="group inline-flex items-center justify-center gap-2 rounded-lg border border-accent-light/60 bg-accent px-5 py-3 text-[11px] font-bold uppercase tracking-[0.16em] text-brand-deep shadow-gold-glow transition-all hover:bg-accent-light sm:px-7 sm:py-3.5 sm:text-xs"
             >
               <span>View Packages</span>

@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MapPin, Check, ArrowRight, Images } from 'lucide-react';
 import { SIGNATURE_SETUPS, SpotlightSetup } from '../data/siteData';
+import { scrollToSection } from '../utils/scroll';
 
 interface SignatureShowcaseProps {
   onBookSetup: (setupTitle: string) => void;
@@ -59,6 +60,8 @@ export function SignatureShowcase({ onBookSetup }: SignatureShowcaseProps) {
                 <img
                   src={selected.image}
                   alt={selected.title}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-deep/75 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-brand-deep/20" />
@@ -109,6 +112,10 @@ export function SignatureShowcase({ onBookSetup }: SignatureShowcaseProps) {
 
                   <a
                     href="#gallery"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToSection('gallery');
+                    }}
                     className="inline-flex items-center justify-center gap-2 rounded-lg border border-brand/20 bg-canvas px-4 py-3 text-xs font-semibold uppercase tracking-wider text-brand transition-colors hover:border-accent hover:bg-brand-tint"
                   >
                     <Images className="h-4 w-4 text-accent" />
@@ -139,6 +146,8 @@ export function SignatureShowcase({ onBookSetup }: SignatureShowcaseProps) {
                   <img
                     src={setup.image}
                     alt={setup.title}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                   <span

@@ -38,7 +38,7 @@ export function TestimonialsBookingSection() {
   };
 
   return (
-    <section id="contact" className="bg-canvas py-14 sm:py-16">
+    <section id="reviews" className="bg-canvas py-10 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Client Reviews */}
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -84,7 +84,10 @@ export function TestimonialsBookingSection() {
         </div>
 
         {/* Contact Info + 4-Field Instant Consultation Form */}
-        <div className="mt-14 grid grid-cols-1 gap-8 overflow-hidden rounded-2xl border border-brand/15 bg-white shadow-editorial lg:grid-cols-12">
+        <div
+          id="contact"
+          className="mt-10 scroll-mt-16 grid grid-cols-1 gap-8 overflow-hidden rounded-2xl border border-brand/15 bg-white shadow-editorial sm:mt-14 lg:grid-cols-12 md:scroll-mt-[76px]"
+        >
           {/* Left: Verified Address, Hours, Instagram & Map */}
           <div className="flex flex-col justify-between bg-brand-deep p-6 text-white sm:p-8 lg:col-span-5">
             <div>

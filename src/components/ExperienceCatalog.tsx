@@ -173,6 +173,8 @@ export function ExperienceCatalog({ onEnquireExperience }: ExperienceCatalogProp
                   <img
                     src={item.image}
                     alt={item.title}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                   />
                   <span className="absolute left-3 top-3 rounded-md border border-accent/45 bg-brand-deep/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-accent-light backdrop-blur-sm">

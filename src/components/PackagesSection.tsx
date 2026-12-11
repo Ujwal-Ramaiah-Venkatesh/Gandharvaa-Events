@@ -17,7 +17,7 @@ export function PackagesSection({ onSelectPackage }: PackagesSectionProps) {
   const tiers = PACKAGES_BY_CATEGORY[activeCategory];
 
   return (
-    <section id="packages" className="bg-canvas py-14 sm:py-16">
+    <section id="packages" className="bg-canvas py-8 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div>

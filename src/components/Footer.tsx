@@ -1,5 +1,6 @@
 import { MapPin, Phone, Instagram, ArrowUp } from 'lucide-react';
 import { BRAND } from '../data/siteData';
+import { scrollToSection } from '../utils/scroll';
 
 interface FooterProps {
   onNavigateHome: () => void;
@@ -14,8 +15,10 @@ export function Footer({ onNavigateHome }: FooterProps) {
           <div className="md:col-span-5">
             <div className="flex items-center gap-4">
               <img
-                src="/images/logo-emblem.png"
+                src="/images/logo-emblem.webp"
                 alt={BRAND.name}
+                loading="lazy"
+                decoding="async"
                 className="h-16 w-16 shrink-0 rounded-full object-cover shadow-md"
               />
               <div>
@@ -48,22 +51,50 @@ export function Footer({ onNavigateHome }: FooterProps) {
                 </button>
               </li>
               <li>
-                <a href="#services" className="hover:text-accent-light">
+                <a
+                  href="#services"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection('services');
+                  }}
+                  className="hover:text-accent-light"
+                >
                   Services
                 </a>
               </li>
               <li>
-                <a href="#packages" className="hover:text-accent-light">
+                <a
+                  href="#packages"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection('packages');
+                  }}
+                  className="hover:text-accent-light"
+                >
                   Packages
                 </a>
               </li>
               <li>
-                <a href="#gallery" className="hover:text-accent-light">
+                <a
+                  href="#gallery"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection('gallery');
+                  }}
+                  className="hover:text-accent-light"
+                >
                   Gallery
                 </a>
               </li>
               <li>
-                <a href="#brochures" className="hover:text-accent-light">
+                <a
+                  href="#brochures"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection('brochures');
+                  }}
+                  className="hover:text-accent-light"
+                >
                   Brochures
                 </a>
               </li>

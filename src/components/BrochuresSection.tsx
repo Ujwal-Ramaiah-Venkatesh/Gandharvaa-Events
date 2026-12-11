@@ -12,7 +12,7 @@ export function BrochuresSection() {
   };
 
   return (
-    <section id="brochures" className="bg-canvas-warm py-14 sm:py-16">
+    <section id="brochures" className="bg-canvas-warm py-8 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
@@ -29,7 +29,7 @@ export function BrochuresSection() {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-5 sm:mt-10 sm:gap-6 md:grid-cols-3">
           {BROCHURES.map((doc) => (
             <div
               key={doc.id}
@@ -39,6 +39,8 @@ export function BrochuresSection() {
                 <img
                   src={doc.coverImage}
                   alt={doc.title}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover opacity-85"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-deep via-brand-deep/45 to-brand-deep/20" />
@@ -126,8 +128,9 @@ export function BrochuresSection() {
                     <div className="flex items-center justify-between border-b border-brand/10 pb-3">
                       <div className="flex items-center gap-3">
                         <img
-                          src="/images/logo-full-light.png"
+                          src="/images/logo-full-light.webp"
                           alt="Gandharvaa Events"
+                          decoding="async"
                           className="h-10 w-auto object-contain"
                         />
                       </div>

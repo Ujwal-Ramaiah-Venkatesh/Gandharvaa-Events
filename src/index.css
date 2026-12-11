@@ -5,18 +5,20 @@
 @layer base {
   html,
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     background-color: #F7FAF9;
     color: #121E21;
   }
 
-  section[id] {
+  section[id],
+  div[id='contact'] {
     scroll-margin-top: 4rem;
   }
 
   @media (min-width: 768px) {
-    section[id] {
-      scroll-margin-top: 5rem;
+    section[id],
+    div[id='contact'] {
+      scroll-margin-top: 4.75rem;
     }
   }
 }

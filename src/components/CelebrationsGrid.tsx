@@ -25,14 +25,14 @@ export function CelebrationsGrid({ onSelectCategory }: CelebrationsGridProps) {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
           {CELEBRATION_CARDS.map((card, index) => (
             <motion.article
               key={card.id}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: index * 0.08 }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.35, delay: index * 0.05 }}
               onClick={() => onSelectCategory(card.title)}
               className="group relative flex cursor-pointer flex-col overflow-hidden rounded-xl border border-brand/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-editorial"
             >
@@ -40,6 +40,8 @@ export function CelebrationsGrid({ onSelectCategory }: CelebrationsGridProps) {
                 <img
                   src={card.image}
                   alt={card.title}
+                  loading="lazy"
+                  decoding="async"
                   style={{ objectPosition: card.objectPosition ?? 'center' }}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />

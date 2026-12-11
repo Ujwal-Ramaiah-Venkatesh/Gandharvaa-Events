@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Phone, ArrowRight } from 'lucide-react';
 import { BRAND } from '../data/siteData';
+import { scrollToSection } from '../utils/scroll';
 
 export type NavSectionId = 'home' | 'services' | 'gallery' | 'brochures' | 'contact';
 
@@ -59,8 +60,9 @@ export function Navbar({ activeSection, onNavigateHome, onOpenBooking }: NavbarP
           aria-label="Scroll to top"
         >
           <img
-            src="/images/logo-emblem.png"
+            src="/images/logo-emblem.webp"
             alt={`${BRAND.name} Emblem`}
+            decoding="async"
             className="h-10 w-10 shrink-0 rounded-full object-cover shadow-sm transition-transform duration-300 group-hover:scale-105 md:h-11 md:w-11"
           />
           <div className="min-w-0">
@@ -101,6 +103,10 @@ export function Navbar({ activeSection, onNavigateHome, onOpenBooking }: NavbarP
               <a
                 key={item.id}
                 href={item.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection(item.id);
+                }}
                 className={`relative rounded-lg px-3 py-2 text-xs font-semibold uppercase tracking-wider transition-colors lg:px-3.5 ${
                   isActive
                     ? 'bg-brand-tint text-brand'
